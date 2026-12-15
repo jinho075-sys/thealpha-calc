@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>대출 이자·월 상환액 계산기 | 더알파 금융·생활 계산기</title>
+  <meta name="description" content="원리금균등, 원금균등, 만기일시 상환 방식별 첫 달 납입금과 총 대출 이자를 빠르게 비교해 보세요.">
+  <meta name="google-adsense-account" content="ca-pub-1880572010607476">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1880572010607476" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">더알파 금융·생활 계산기</a>
+      <nav class="nav-links">
+        <a href="/">홈</a>
+        <a href="/wolse.html">월세 공제</a>
+        <a href="/deposit.html">예적금 이자</a>
+        <a class="active" href="/loan.html">대출 상환</a>
+        <a href="/severance.html">퇴직금</a>
+        <a href="/about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calc-box">
+      <span class="badge">대출 계산기</span>
+      <h1>대출 이자·월 상환액 계산기</h1>
+      <div class="form-grid">
+        <div class="field">
+          <label for="principal">대출 원금 (만 원)</label>
+          <input id="principal" type="number" value="10000" min="1">
+        </div>
+        <div class="field">
+          <label for="loan-rate">연 이자율 (%)</label>
+          <input id="loan-rate" type="number" value="4.2" step="0.1" min="0">
+        </div>
+        <div class="field">
+          <label for="loan-months">대출 기간 (개월)</label>
+          <input id="loan-months" type="number" value="120" min="1" max="600">
+        </div>
+        <div class="field">
+          <label for="method">상환 방식</label>
+          <select id="method">
+            <option value="equal_pi">원리금균등상환</option>
+            <option value="equal_p">원금균등상환</option>
+            <option value="bullet">만기일시상환</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="calcLoan()">계산하기</button>
+      <div class="result-box" id="loan-result">
+        <div>첫 달 예상 상환액</div>
+        <div class="result-main">1,021,981원</div>
+        <p class="result-sub">총 대출이자 22,637,720원 · 총 상환금액 122,637,720원 (원리금균등 120개월 기준)</p>
+      </div>
+    </section>
+
+    <article class="article">
+      <h2>상환 방식 3가지 차이 한눈에 보기</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>상환 방식</th>
+              <th>매월 납입금 특징</th>
+              <th>총 이자 부담</th>
+              <th>추천 상황</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>원리금균등상환</td>
+              <td>매달 내는 원금+이자 합계가 동일</td>
+              <td>중간</td>
+              <td>매월 고정 지출 예산을 일정하게 맞추고 싶을 때</td>
+            </tr>
+            <tr>
+              <td>원금균등상환</td>
+              <td>초기에 가장 많고 시간이 갈수록 감소</td>
+              <td>가장 적음</td>
+              <td>초기 상환 여력이 충분하고 총이자를 아끼고 싶을 때</td>
+            </tr>
+            <tr>
+              <td>만기일시상환</td>
+              <td>매달 이자만 내고 만기에 원금 일시 상환</td>
+              <td>가장 많음</td>
+              <td>단기 자금 운용 또는 중도 상환 계획이 분명할 때</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>대출 실행 전 점검할 2가지</h2>
+      <ul>
+        <li><strong>중도상환수수료</strong>: 여윳돈이 생겼을 때 조기 상환할 계획이라면 수수료율과 면제 시점(보통 3년 경과 시 면제)을 꼭 확인하세요.</li>
+        <li><strong>금리인하요구권</strong>: 대출 실행 후 승진·이직·소득 증가·신용점수 상승이 있다면 금융회사에 금리 인하를 정식으로 요청할 수 있습니다.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 더알파 금융·생활 계산기. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/contact.html">문의하기</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function calcLoan() {
+      const P = (Number(document.getElementById('principal').value) || 0) * 10000;
+      const annual = (Number(document.getElementById('loan-rate').value) || 0) / 100;
+      const n = Math.max(1, Number(document.getElementById('loan-months').value) || 1);
+      const method = document.getElementById('method').value;
+      const r = annual / 12;
+
+      let firstMonth = 0;
+      let totalInterest = 0;
+      if (method === 'equal_pi') {
+        if (r === 0) {
+          firstMonth = Math.round(P / n);
+          totalInterest = 0;
+        } else {
+          const m = P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+          firstMonth = Math.round(m);
+          totalInterest = Math.round(m * n - P);
+        }
+      } else if (method === 'equal_p') {
+        const monthlyP = P / n;
+        firstMonth = Math.round(monthlyP + P * r);
+        totalInterest = Math.round(P * r * (n + 1) / 2);
+      } else {
+        firstMonth = Math.round(P * r);
+        totalInterest = Math.round(P * r * n);
+      }
+      const totalPay = P + totalInterest;
+      document.getElementById('loan-result').innerHTML =
+        `<div>첫 달 예상 상환액</div><div class="result-main">${firstMonth.toLocaleString('ko-KR')}원</div>` +
+        `<p class="result-sub">총 대출이자 ${totalInterest.toLocaleString('ko-KR')}원 · 총 상환금액 ${totalPay.toLocaleString('ko-KR')}원</p>`;
+    }
+  </script>
+</body>
+</html>

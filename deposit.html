@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>예적금 이자·세후 실수령액 계산기 | 더알파 금융·생활 계산기</title>
+  <meta name="description" content="정기예금과 정기적금의 일반과세(15.4%), 세금우대, 비과세 적용 시 세후 이자와 만기 실수령액을 간편하게 계산해 보세요.">
+  <meta name="google-adsense-account" content="ca-pub-1880572010607476">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1880572010607476" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">더알파 금융·생활 계산기</a>
+      <nav class="nav-links">
+        <a href="/">홈</a>
+        <a href="/wolse.html">월세 공제</a>
+        <a class="active" href="/deposit.html">예적금 이자</a>
+        <a href="/loan.html">대출 상환</a>
+        <a href="/severance.html">퇴직금</a>
+        <a href="/about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calc-box">
+      <span class="badge">저축 계산기</span>
+      <h1>예적금 세후 이자 계산기</h1>
+      <div class="form-grid">
+        <div class="field">
+          <label for="kind">상품 유형</label>
+          <select id="kind">
+            <option value="deposit">정기예금 (목돈 일시 예치)</option>
+            <option value="saving">정기적금 (매월 정액 적립)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="amount">예치금 / 월 납입금 (만 원)</label>
+          <input id="amount" type="number" value="1000" min="1">
+        </div>
+        <div class="field">
+          <label for="term">가입 기간 (개월)</label>
+          <input id="term" type="number" value="12" min="1" max="120">
+        </div>
+        <div class="field">
+          <label for="rate">연 이자율 (%)</label>
+          <input id="rate" type="number" value="3.2" step="0.1" min="0">
+        </div>
+        <div class="field">
+          <label for="tax">과세 유형</label>
+          <select id="tax">
+            <option value="0.154">일반과세 (15.4%)</option>
+            <option value="0.095">세금우대 (9.5%)</option>
+            <option value="0.014">조합 저율과세 (1.4%)</option>
+            <option value="0">비과세 (0%)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="calcDeposit()">계산하기</button>
+      <div class="result-box" id="dep-result">
+        <div>만기 세후 실수령액</div>
+        <div class="result-main">10,270,720원</div>
+        <p class="result-sub">원금 10,000,000원 · 세전이자 320,000원 · 이자소득세 49,280원 · 세후이자 270,720원</p>
+      </div>
+    </section>
+
+    <article class="article">
+      <h2>같은 금리인데 적금 이자가 더 적은 이유</h2>
+      <p>연 3.2% 정기예금에 1,200만 원을 1년 넣으면 원금 전체에 12개월 치 이자가 붙습니다. 반면 매달 100만 원씩 12개월 넣는 정기적금은 첫 달 100만 원은 12개월, 둘째 달 100만 원은 11개월, 마지막 달 100만 원은 1개월 치 이자만 계산되므로, 체감 이자액은 예금의 약 절반 수준(평균 약 54%)이 됩니다.</p>
+
+      <h2>단기 예금·파킹통장·특판 우대금리 체크포인트</h2>
+      <ul>
+        <li><strong>우대금리 조건 확인</strong>: 표기된 최고 금리에는 급여이체·카드실적·마케팅 동의 등 까다로운 조건이 포함된 경우가 많아, 기본금리 기준으로 먼저 비교하는 것이 안전합니다.</li>
+        <li><strong>만기 분산 전략</strong>: 금리 방향이 불확실할 때는 2~3년 장기 상품에 한 번에 묶기보다 6개월 단기 예금이나 수시입출금 파킹통장에 나누어 두면 유동성과 금리 갈아타기 기회를 함께 챙길 수 있습니다.</li>
+        <li><strong>비과세·저율과세 활용</strong>: 조합 출자금이나 ISA 계좌를 활용하면 15.4% 이자소득세를 줄여 실질 수익률을 높일 수 있습니다.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 더알파 금융·생활 계산기. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/contact.html">문의하기</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function calcDeposit() {
+      const kind = document.getElementById('kind').value;
+      const amount = (Number(document.getElementById('amount').value) || 0) * 10000;
+      const term = Number(document.getElementById('term').value) || 0;
+      const rate = (Number(document.getElementById('rate').value) || 0) / 100;
+      const taxRate = Number(document.getElementById('tax').value) || 0;
+
+      let principal = 0;
+      let grossInterest = 0;
+      if (kind === 'deposit') {
+        principal = amount;
+        grossInterest = Math.round(principal * rate * (term / 12));
+      } else {
+        principal = amount * term;
+        grossInterest = Math.round(amount * (term * (term + 1) / 2) * (rate / 12));
+      }
+      const tax = Math.floor((grossInterest * taxRate) / 10) * 10;
+      const netInterest = grossInterest - tax;
+      const total = principal + netInterest;
+      document.getElementById('dep-result').innerHTML =
+        `<div>만기 세후 실수령액</div><div class="result-main">${total.toLocaleString('ko-KR')}원</div>` +
+        `<p class="result-sub">원금 ${principal.toLocaleString('ko-KR')}원 · 세전이자 ${grossInterest.toLocaleString('ko-KR')}원 · 세금 ${tax.toLocaleString('ko-KR')}원 · 세후이자 ${netInterest.toLocaleString('ko-KR')}원</p>`;
+    }
+  </script>
+</body>
+</html>

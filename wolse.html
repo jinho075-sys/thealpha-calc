@@ -16,9 +16,12 @@
       <nav class="nav-links">
         <a href="index.html">홈</a>
         <a class="active" href="wolse.html">월세 공제</a>
+        <a href="yearend.html">연말정산 공제</a>
         <a href="deposit.html">예적금 이자</a>
         <a href="loan.html">대출 상환</a>
         <a href="severance.html">퇴직금</a>
+        <a href="salary.html">연봉 실수령</a>
+        <a href="unemployment.html">실업급여</a>
         <a href="about.html">소개</a>
       </nav>
     </div>
@@ -44,9 +47,9 @@
       </div>
       <button class="btn" onclick="calcWolse()">계산하기</button>
       <div class="result-box" id="wolse-result">
-        <div>예상 세액공제 금액(지방소득세 포함)</div>
+        <div>예상 세액공제 금액 (소득세 기준)</div>
         <div class="result-main">1,326,000원</div>
-        <p class="result-sub">총급여 5,500만 원 이하 구간(공제율 17%) · 연간 납입 월세 780만 원(한도 1,000만 원 이내) 기준입니다.</p>
+        <p class="result-sub">총급여 5,500만 원 이하 구간(공제율 17%) · 연간 납입 월세 780만 원(한도 1,000만 원 이내) 기준입니다. 지방소득세 10% 감면분까지 더하면 총 절세 효과는 약 1,458,600원입니다.</p>
       </div>
     </section>
 
@@ -119,7 +122,8 @@
       const totalRent = rent * months * 10000;
       const eligible = Math.min(totalRent, 10000000);
       const deduction = Math.round(eligible * rate);
-      box.innerHTML = `<div>예상 세액공제 금액</div><div class="result-main">${deduction.toLocaleString('ko-KR')}원</div><p class="result-sub">공제율 ${Math.round(rate*100)}% · 대상 월세 ${eligible.toLocaleString('ko-KR')}원(연 1,000만 원 한도) 기준입니다.</p>`;
+      const local = Math.floor(deduction * 0.1);
+      box.innerHTML = `<div>예상 세액공제 금액 (소득세 기준)</div><div class="result-main">${deduction.toLocaleString('ko-KR')}원</div><p class="result-sub">공제율 ${Math.round(rate*100)}% · 대상 월세 ${eligible.toLocaleString('ko-KR')}원(연 1,000만 원 한도) 기준 · 지방소득세 10% 감면 포함 총 절세 효과 약 ${(deduction + local).toLocaleString('ko-KR')}원입니다.</p>`;
     }
   </script>
 </body>
